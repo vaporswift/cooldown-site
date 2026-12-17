@@ -24,7 +24,7 @@
   <h1>Support</h1>
   <p class="subtitle">Cooldown shows how much of your Claude Code plan you have left: session and weekly limits, reset times, and (with Pro) your spending, in your Mac menu bar, on your iPhone Home Screen, and in the Dynamic Island.</p>
 
-  <p><strong>Contact:</strong> <a href="mailto:help@cooldownapp.cool" style="color: var(--coral)">help@cooldownapp.cool</a> — we usually reply within a couple of days.</p>
+  <p><strong>Contact:</strong> <a href="mailto:help@cooldownapp.cool" style="color: var(--coral)">help@cooldownapp.cool</a>. We usually reply within a couple of days.</p>
 
   <h2>Getting started</h2>
 
@@ -32,8 +32,8 @@
     <strong>What you need</strong>
     <ul>
       <li>A Mac with macOS 14 or later and Claude Code installed. Cooldown reads the usage Claude Code records there.</li>
-      <li>A Claude Pro or Max plan for the session and weekly limit percentages. Tokens and cost work without them.</li>
-      <li>For iPhone and iPad: iOS 17 or later, signed in to the same iCloud account as your Mac.</li>
+      <li>A Claude Pro, Max or Ultra plan for the limit percentages. Tokens and cost work without them.</li>
+      <li>For iPhone and iPad: iOS 17 or later, signed in to iCloud with the same Apple Account as your Mac.</li>
     </ul>
     <p style="color: var(--text-secondary); font-size: 14px;">No sign-in, keys, or passwords are involved at any step.</p>
   </div>
@@ -41,21 +41,22 @@
   <div class="card">
     <strong>On Mac</strong>
     <ol>
-      <li>Open Cooldown. The <strong>Connect Claude Code</strong> window opens. (To reopen it later: menu bar popover → gear → <strong>Claude Code</strong> → <strong>Set Up…</strong>)</li>
+      <li>Open Cooldown. The Connect Claude Code window opens. (To reopen it later: menu bar popover → gear → Claude Code → Set Up…)</li>
       <li>Click <strong>Choose Folder…</strong>, make sure the <code>.claude</code> folder in your home folder is selected, and click <strong>Allow</strong>. Cooldown can only read this folder.</li>
-      <li>Click <strong>Copy</strong>, then paste the entry into <code>settings.json</code> in that folder. <strong>Show settings.json</strong> finds the file for you. If you already have a status line, replace your <code>"statusLine"</code> entry with the copied one; your status line keeps showing exactly what it does now. Cooldown never edits this file itself.</li>
-      <li>Start a new Claude Code session in a terminal and send a message. When the third step shows a checkmark, your limits are in the menu bar.</li>
+      <li>In version 1.0.1 and later, click <strong>Add It for Me…</strong>, then <strong>Open Terminal</strong>. Claude Code opens with the request typed: press Return to send it, then approve the change to your settings. If it says you're not logged in, send <code>/login</code> first. To do it yourself, or in version 1.0, click <strong>Copy</strong> (in 1.0.1, under <strong>Or add it by hand</strong>), then paste the entry into <code>settings.json</code> in that folder. <strong>Show settings.json</strong> finds the file for you. If you already have a status line, replace your <code>"statusLine"</code> entry with the copied one; your status line keeps showing exactly what it does now. Cooldown never edits this file itself.</li>
+      <li>If the third step isn't checked yet, click <strong>Send It for Me…</strong> (1.0.1 and later), or send any message in a new Claude Code session in a terminal. When the third step shows a checkmark, your limits are in the menu bar.</li>
+      <li>Turn on <strong>Open at Login</strong> in Settings. Your iPhone and widgets only update while Cooldown runs on the Mac.</li>
     </ol>
   </div>
 
   <div class="card">
-    <strong>On iPhone / iPad</strong>
+    <strong>On iPhone and iPad</strong>
     <ol>
       <li>Open Cooldown and tap <strong>Continue</strong>.</li>
       <li>Once your Mac is set up, figures arrive through iCloud. The dashboard shows when they were last reported.</li>
       <li>Add widgets: long-press your Home Screen → <strong>Edit</strong> → <strong>Add Widget</strong> → search <strong>Cooldown</strong> → pick a size.</li>
     </ol>
-    <p style="color: var(--text-secondary); font-size: 14px;">Want to look around first? Choose <strong>Explore with sample data</strong> on the first screen, or from the <strong>•••</strong> menu. The Mac app has the same option. Sample data stays on that device.</p>
+    <p style="color: var(--text-secondary); font-size: 14px;">Want to look around first? Choose <strong>Explore with sample data</strong> on the first screen, or from the ••• menu. The Mac app has the same option. Sample data stays on that device.</p>
   </div>
 
   <h2>Frequently asked questions</h2>
@@ -67,35 +68,48 @@
     <dd>Claude Code passes your plan limits to its status line command each time it updates. The entry Cooldown gives you saves a copy to <code>cooldown-status.json</code> in your Claude folder. Without an existing status line, it shows nothing in your terminal; with one, your status line looks exactly as before. To remove it, delete the entry from <code>settings.json</code>, or put back your previous status line command.</dd>
 
     <dt>My limits show "—" or "Waiting for Claude Code".</dt>
-    <dd>Limits arrive with Claude Code's next reply in a terminal session, where status lines run. If a session was already open when you added the entry, start a new one. Claude Code reports plan limits for Pro and Max plans, after the first reply in a session. You can check the connection in the Mac app's Settings under <strong>Claude Code</strong>.</dd>
+    <dd>Limits arrive with Claude Code's next reply in a terminal session, where status lines run. If a session was already open when you added the entry, start a new one. You can check the connection in the Mac app's Settings under Claude Code.</dd>
+
+    <dt>My limits are out of date, or say "needs an update".</dt>
+    <dd>In version 1.0.1 and later, click <strong>Update my limits</strong> in the Mac menu, then <strong>Open Terminal</strong>, and press Return to send the short message Cooldown typed. Your limits update with the reply. In version 1.0, send any message to Claude Code in a terminal instead. Like any message, it counts toward your usage.</dd>
 
     <dt>My limits didn't change while I used Claude somewhere else.</dt>
-    <dd>Status lines only run in terminal sessions. Usage in other apps, including claude.ai, still counts toward your plan, and shows up the next time Claude Code reports your limits from a terminal. Tokens and cost come from Claude Code's session logs and update either way.</dd>
+    <dd>Status lines only run in terminal sessions. Usage in other apps, including claude.ai and the Claude desktop app, still counts toward your plan, and shows up the next time Claude Code reports your limits from a terminal. Tokens and cost come from Claude Code's session logs and update either way.</dd>
 
     <dt>Why doesn't a number match what I see elsewhere?</dt>
-    <dd>Cooldown shows exactly what Claude Code last reported, with the time it reported it ("Limits as of…"). If you've used Claude since, the next terminal reply brings it up to date. Once a reset time passes, Cooldown shows that limit as reset.</dd>
+    <dd>Cooldown shows exactly what Claude Code last reported, with the time it reported it ("Limits as of…"). If you've used Claude since, the next terminal reply brings it up to date. Once a reset time passes, Cooldown shows that limit as reset, or as "—" if you've used Claude Code since.</dd>
+
+    <dt>My token and cost totals dropped after updating to 1.0.1.</dt>
+    <dd>Earlier versions counted most replies more than once, because Claude Code writes a reply to its log in several parts. 1.0.1 counts each reply once, and prices long-lived cache at its own rate. The first launch after the update reads your history again, which can take a few minutes.</dd>
 
     <dt>The widget or iPhone shows old data or "—".</dt>
-    <dd>Your iPhone gets figures from your Mac through iCloud, so Cooldown needs to be running on an awake Mac, and both devices need the same iCloud account. iCloud can take a few minutes to deliver an update, and widgets refresh on Apple's schedule. Opening the app checks for new figures.</dd>
+    <dd>Your iPhone gets figures from your Mac through iCloud, so Cooldown needs to be running on an awake Mac, and both devices need to be signed in to iCloud with the same Apple Account. iCloud can take a few minutes to deliver an update, and widgets refresh on Apple's schedule. Opening the app checks for new figures.</dd>
+
+    <dt>I didn't get a "back to work" alert on my iPhone.</dt>
+    <dd>Your iPhone sets the alert once it learns you've hit a limit: when you open Cooldown, or when iOS next lets it refresh in the background, which isn't guaranteed. Opening the app once after you hit a limit makes sure. Also check that notifications are allowed for Cooldown in the iPhone's Settings.</dd>
 
     <dt>Are the costs exact?</dt>
     <dd>They're estimates at public list prices for each model, from a price list Cooldown downloads about once a week. On a subscription plan you aren't billed per token; the figure shows what that usage would cost at API rates.</dd>
 
+    <dt>Why does "All time" go down?</dt>
+    <dd>It covers the history Claude Code still has on your Mac. Claude Code deletes old session logs, after 30 days unless you change its settings.</dd>
+
     <dt>Does Cooldown collect my data?</dt>
-    <dd>No. Cooldown has no analytics, no tracking, and no backend. Everything stays on your devices and in your own iCloud. See our <a href="privacy.html" style="color: var(--coral)">Privacy Policy</a>.</dd>
+    <dd>No. Cooldown has no analytics, no tracking, and no backend. Everything stays on your devices and in your own iCloud, unless you choose to email us. See our <a href="privacy.html" style="color: var(--coral)">Privacy Policy</a>.</dd>
 
     <dt>What's in Cooldown Pro?</dt>
-    <dd>A one-time purchase unlocks "back to work" alerts the moment a maxed-out limit resets, the Dynamic Island reset countdown, and full cost analytics (daily and all-time spend, by model). It unlocks Cooldown on iPhone, iPad, and Mac with the same Apple Account. Core limit tracking is always free. To restore a previous purchase, tap <strong>Restore Purchase</strong> on the Pro screen.</dd>
+    <dd>A one-time purchase unlocks "back to work" alerts when a used-up limit resets, the Dynamic Island dial and countdown, and full cost analytics (daily and all-time spend, by model). It unlocks Cooldown on iPhone, iPad, and Mac with the same Apple Account. Core limit tracking is always free. To restore a previous purchase, tap <strong>Restore Purchase</strong> on the Pro screen.</dd>
 
     <dt>How do I disconnect or remove Cooldown?</dt>
-    <dd>On Mac, open Settings (the gear in the menu bar popover) and choose <strong>Disconnect folder</strong>, then remove the status line entry from <code>settings.json</code>. Deleting the app removes its data from that device. The iCloud summary can be removed in Settings → [your name] → iCloud → Manage Account Storage.</dd>
+    <dd>On Mac, open Settings (the gear in the menu bar popover) and choose <strong>Disconnect folder</strong>, which from version 1.0.1 also removes the figures from iCloud. You can also remove them in Settings → [your name] → iCloud → Manage Account Storage. Then remove the status line entry from <code>settings.json</code>. Deleting the app removes its data from that device.</dd>
 
     <dt>Is Cooldown made by Anthropic?</dt>
     <dd>No. Cooldown is an independent app and is not affiliated with, endorsed by, or sponsored by Anthropic. "Claude" and "Claude Code" are trademarks of Anthropic, used here only to describe compatibility.</dd>
+
   </dl>
 
   <h2>Still stuck?</h2>
-  <p>Email <a href="mailto:help@cooldownapp.cool" style="color: var(--coral)">help@cooldownapp.cool</a> with your device model, iOS/macOS version, and a screenshot if you can. We're happy to help.</p>
+  <p>Use <strong>Send Feedback</strong> in the app (1.0.1 and later), or email <a href="mailto:help@cooldownapp.cool" style="color: var(--coral)">help@cooldownapp.cool</a> with your device model, iOS or macOS version, and a screenshot if you can.</p>
 
   <footer class="site">
     <p><a href="index.html">Home</a> · <a href="privacy.html">Privacy</a></p>
